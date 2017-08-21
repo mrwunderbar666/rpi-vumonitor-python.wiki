@@ -67,5 +67,27 @@ VU Meters operate in a quite low voltage of around 100 - 1000 mV. Therefore, the
 1. Switch on your power supply
 1. Slowly decrease the resistance of your trimpots until your VU Meter shows maximum deflection (needle goes towards the maximum value). 
 1. Measure the voltage across the VU Meter. In my case: 0.443 V or 443 mV
-1. Measure the resistance across all your potentiometers. In my case: 1190 Ω
+1. Measure the resistance across all your trimpots. In my case: 1190 Ω
+
+### VU Meter Gauging Circuit
 ![Schematic 1: VU Meter Gauging Circuit](https://cdn.hackaday.io/images/4330441502869675844.png)
+
+### Calculations for the Geeks (Optional)
+
+Now that we have some basic specifications of the VU Meter, we can make some calculations.
+
+The current required for the needle to move is calculated using Ohm's Law:
+
+
+
+Where I is the current, V is the voltage, and R is the resistance:
+
+This is useful to know if you have a different Voltage value from your power supply.
+
+Using a 5 V Power Supply
+
+Let's assume you have a 5 V power supply and want to get a ballpark estimation of the required resistance of your trimpots:
+
+Therefore we can estimate:
+
+That you need an resistance of about 7000 Ohms in order to drive your VU Meter properly with a 5V power supply.
