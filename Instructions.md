@@ -78,9 +78,11 @@ Now that we have some basic specifications of the VU Meter, we can make some cal
 
 The current required for the needle to move is calculated using Ohm's Law:
 
-
+    I = V / R
 
 Where I is the current, V is the voltage, and R is the resistance:
+
+    V_
 
 This is useful to know if you have a different Voltage value from your power supply.
 
