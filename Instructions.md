@@ -32,3 +32,39 @@ This project is especially useful for people who salvage old HiFi equipment to c
 - Capacitors
 
     10µF and 100nF Capacitors
+
+# Overview
+So you want to use some VU Meters to display your Raspberry Pi system statistics? 
+
+With this tutorial you can extract any system stat and have it physically represented by a VU Meter. 
+
+This tutorial focuses on Network Bandwidth usage and CPU usage. But with a few altered lines of code you can also display: e.g. Disk write/read stats, CPU temperature, etc.
+
+This tutorial is in several parts:
+
+1 Understanding the VU Meter and its electrical characteristics
+1 Hooking it up to the RPi
+1 Using PWM (Pulse Width Modulation) to make the VU Meter Move
+1 Using a DAC to make the VU Meter move
+1 Accessing system statistics in Python and feed it to the VU Meter
+
+We get started by understanding and gauging the hardware...
+
+# Steps
+## 1: Analyze your VU Meters
+Firstly, we need to find out the range, sensitivity and specifications of our VU Meters. Those can vary greatly, depending on the manufacturer, type and previously intended usage.
+
+A VU Meter is basically a low current ammeter. For this application we will focus on the voltage required to gain a specific current flow through the VU Meter. Remember that Ohm's Law states that the Current is depending on the voltage and the resistance of the circuit. You can read all details about [VU Meters on Wikipedia.](https://en.wikipedia.org/wiki/VU_meter)
+
+VU Meters operate in a quite low voltage of around 100 - 1000 mV. Therefore, the better your bench power supply, the easier it gets.
+
+### Let's get some basic measurement:
+
+1 Measure your VU Meter's internal resistance using a multimeter. My VU meter has an internal resistance of 655 Ω
+1 Connect your VU Meter to your bench power supply and have at least 3 trimpots in series, but do not switch on your power supply yet. My bench power supply lowest reliable voltage is 1.24 V. If your's can go lower, it is even better.
+1 Set your trimpots to the highest resistance
+1 Attach your multimeter to the positive and negative terminals of your VU Meter
+1 Switch on your power supply
+1 Slowly decrease the resistance of your trimpots until your VU Meter shows maximum deflection (needle goes towards the maximum value). 
+1 Measure the voltage across the VU Meter. In my case: 0.443 V or 443 mV
+1 Measure the resistance across all your potentiometers. In my case: 1190 Ω
